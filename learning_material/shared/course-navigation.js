@@ -17,6 +17,7 @@
     ['unity-lighting', 'Creative Core: Lighting'],
     ['unity-animation', 'Creative Core: Animation'],
     ['unity-vfx', 'Creative Core: VFX'],
+    ['unity-cameras', 'Creative Core: Cameras'],
   ];
   const header = document.querySelector('.site-header');
   const mark = header?.querySelector('.site-mark');

@@ -134,5 +134,14 @@ export const sheets = [
     "url": "/learning_material/unity-vfx/index.html",
     "icon": "/powerups/vfx-particles.svg",
     "powerup": "Particle burst"
-  }
+  },
+{
+  "id": "unity-cameras",
+  "title": "Creative Core: Cameras",
+  "category": "Creative Core",
+  "description": "Compare projection and visibility, then design two purposeful camera shots.",
+  "url": "/learning_material/unity-cameras/index.html",
+  "icon": "/powerups/cameras.svg",
+  "powerup": "Camera framing"
+}
 ];
