@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assignment 3: Improving Game Feel — SWE 402</title><style>body{font:17px/1.65 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#172432}h1,h2,h3{line-height:1.25}h2{margin-top:2em}a{color:#165caa}table{border-collapse:collapse;width:100%;display:block;overflow:auto}td,th{border:1px solid #ccd4dc;padding:10px;text-align:left}code{background:#eef1f4;padding:2px 4px;overflow-wrap:anywhere}@media print{body{font-size:11pt;margin:0}h2,h3{break-after:avoid}}</style><main><h1>SWE 402 — Game Development</h1>
+<h1>Assignment 3: Improving Game Feel</h1>
+<h2>Overview</h2>
+<p>Transform the supplied basic brick-breaker into a responsive, satisfying game using visual effects, animation, audio, and interface feedback. Keep the core gameplay unchanged so that your Before and After comparison demonstrates the effect of your work.</p>
+<p>This is an individual assignment. AI assistance is allowed, including assistance with code, debugging, design, and creating game assets.</p>
+<h2>Due Date &amp; Submission</h2>
+<p><strong>Due date:</strong> Monday, November 16, 2026, at 2:00 PM (Asia/Riyadh, UTC+3).</p>
+<p>Submit <strong>one GitHub repository link on Blackboard</strong> containing your Unity project, a <code>README.md</code>, and an accessible link to a <strong>2–3-minute narrated demonstration video with game audio</strong>. Include <code>Assets</code>, <code>Packages</code>, and <code>ProjectSettings</code>. Exclude <code>Library</code>, <code>Temp</code>, and <code>Logs</code>. A standalone build and separate report are not required.</p>
+<h2>Section 1: Project Setup and Baseline</h2>
+<p><strong>Starter:</strong> <a href="JuiceLab-Dead-Starter.zip">JuiceLab-Dead-Starter.zip</a>, supplied with this assignment. Use this course starter, not the completed upstream demo.</p>
+<p><strong>Editor:</strong> Unity <strong>6000.3.2f1</strong> (Unity 6.3). Install this version through Unity Hub if necessary.</p>
+<p><strong>Objectives:</strong></p>
+<ol>
+<li>Extract the starter ZIP. In Unity Hub select <strong>Add → Add project from disk</strong>, then select the extracted folder containing <code>Assets</code>, <code>Packages</code>, and <code>ProjectSettings</code>. Allow package download and import to finish.</li>
+<li>Open <code>Assets/_Project/Scenes/Before.unity</code>. Select a <strong>16:9</strong> Game view and press Play. Focus the Game view. Move the paddle using the mouse or A/D or left/right arrow keys. The ball launches automatically.</li>
+<li>Verify that paddle contact bounces the ball, bricks disappear on contact, the score changes, and missing the ball reduces lives. The starter is intentionally silent and has no added game-feel effects.</li>
+<li>Stop Play mode. Duplicate <code>Before.unity</code> in the Project window and name the copy <code>After.unity</code>. Save your initial project in Git.</li>
+<li>Keep <code>Before</code> unchanged and add your feedback in <code>After</code>. Add new feedback scripts/components rather than changing the shared gameplay scripts. If editing a shared prefab or material for an effect, duplicate it and use the duplicate only in <code>After</code>.</li>
+</ol>
+<p>The project contains a single board. When you want a fresh board, stop and restart Play mode. A new level or restart menu is not required. Losing the final life resets lives and score; it does not rebuild the board.</p>
+<p>Keep the level layout, ball speed, paddle controls, collision shapes, points, and lives unchanged. Animate visual children rather than physics objects. Do not add new gameplay systems. You may stop Play mode to switch scenes; a live comparison toggle is not required.</p>
+<h2>Section 2: Implement Five Feedback Improvements</h2>
+<p>Choose an intended feel, such as <strong>playful and bouncy</strong>, <strong>heavy and powerful</strong>, or <strong>clean and precise</strong>. State it in your README. Implement all five requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Improvement</th>
+<th>Required behavior</th>
+<th>Success check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Brick impact effect</td>
+<td>Create a particle effect when a brick is destroyed.</td>
+<td>Appears at the destroyed brick and finishes cleanly.</td>
+</tr>
+<tr>
+<td>2. Reactive animation</td>
+<td>Animate the paddle or ball's appearance on collision, for example squash/stretch or visual recoil.</td>
+<td>Reacts and returns to its normal appearance without changing its collider or physics.</td>
+</tr>
+<tr>
+<td>3. Event-based audio</td>
+<td>Add distinguishable sounds for paddle contact, brick destruction, and ball loss.</td>
+<td>Each sound plays on the correct event and remains balanced during repeated events.</td>
+</tr>
+<tr>
+<td>4. Interface feedback</td>
+<td>Animate the score display when points are added.</td>
+<td>Briefly emphasizes the change, shows the correct score, and returns to its normal appearance.</td>
+</tr>
+<tr>
+<td>5. Additional technique</td>
+<td>Choose a different technique, such as a ball trail, brick disappearance animation, life-loss visual cue, or restrained camera shake.</td>
+<td>Has an identifiable purpose and works reliably.</td>
+</tr>
+</tbody>
+</table>
+<p>The three required sounds together count as <strong>one improvement</strong>. Variations of the same particle effect do not count as separate techniques. At least one event must combine two complementary techniques, such as sound and particles on brick destruction.</p>
+<p>Use Unity components, animation clips, C#, tweening tools, and/or AI assistance. You are responsible for integrating and tuning the result. More effects do not automatically mean better game feel.</p>
+<h3>Existing hooks you can use</h3>
+<p><code>Assets/_Project/Scripts/Core/GameEvents.cs</code> exposes <code>BallHitPaddle</code>, <code>BallHitWall</code>, <code>BrickDestroyed</code>, <code>BallLost</code>, <code>ScoreChanged</code>, and <code>LivesChanged</code>. Collision events supply an <code>ImpactInfo</code> value; score/lives events supply the new integer value. Your feedback components can subscribe in <code>OnEnable</code> and unsubscribe in <code>OnDisable</code>.</p>
+<p>The <code>HUD</code> script owns the normal score text. If your score animation writes the text itself, use its <code>ScoreHandledExternally</code> property to avoid competing writes, and restore normal ownership and call <code>RefreshScore()</code> when disabled. Animating only the text object's scale does not require taking over the text value.</p>
+<h2>Section 3: Tune and Verify</h2>
+<p><strong>Objectives:</strong></p>
+<ul>
+<li>Trigger feedback at the relevant event, not continuously by accident.</li>
+<li>Keep the ball and paddle readable throughout play.</li>
+<li>Test repeated collisions: no permanent stretching, displacement, or growing effect pile-up.</li>
+<li>Ensure temporary effects finish or are reused, and audio remains balanced.</li>
+<li>Check the score during rapid brick hits.</li>
+<li>If using camera shake, document an Inspector setting that disables it.</li>
+<li>Test with audio muted: brick destruction and ball loss must still be visible through the game state or your feedback.</li>
+<li>Reopen <code>Before</code> and verify that it still has the original unpolished behavior.</li>
+</ul>
+<h2>Section 4: Playtest and Revise</h2>
+<p>Ask <strong>one other person</strong> to play Before and After. Ask which feels more satisfying and why, which feedback clarifies events, and whether anything is distracting or difficult to notice.</p>
+<p>Make <strong>at least one revision</strong> based on their observations. In the README, briefly record what they noticed, what you changed, and what you observed afterward. Do not include the tester's name. A small, justified tuning change is sufficient.</p>
+<h2>Section 5: Demonstrate and Submit</h2>
+<p>Use this single sequence for your <strong>2–3-minute video</strong>:</p>
+<ol>
+<li>Show 20–30 seconds of <code>Before</code> gameplay.</li>
+<li>Show <code>After</code>: paddle contact, brick destruction, score changes, and a deliberate ball loss. Identify all five improvements.</li>
+<li>Show one script, animation clip, or Inspector configuration you developed or adapted (with or without AI). Explain its trigger and one parameter you tuned.</li>
+<li>Explain the playtest feedback and demonstrate the revision.</li>
+</ol>
+<p>Label Before and After. Identical ball trajectories and simultaneous side-by-side playback are not required.</p>
+<p>Your README must include:</p>
+<ul>
+<li>Name and student ID; Unity version; scene paths; controls and run instructions.</li>
+<li>Intended feel and a five-row table: <strong>improvement / trigger / implementation file or object / purpose</strong>.</li>
+<li>Playtest observations and revision.</li>
+<li>An accessible video link.</li>
+<li>Asset/tool credits and an <strong>AI use</strong> statement: tools used, what they helped produce, and how you tested or revised the output. If you did not use AI, say so. A full chat transcript is not required.</li>
+</ul>
+<h3>AI use and attribution</h3>
+<p><strong>AI tools are permitted</strong> for planning, code generation, debugging, explanations, and creating or adapting visual/audio assets. You may use AI-generated code and assets in your game. Review, test, and tune everything you submit, and be able to explain how your effects work. You remain responsible for correctness and appropriate asset use.</p>
+<p>Do not import JuiceLab's completed feedback modules or another finished game-feel solution and present it as your implementation. General-purpose tools and AI assistance are allowed; your submission must demonstrate your integration, design decisions, and tuning. Retain the starter's MIT license and source credit, and identify other external assets or code.</p>
+<h2>Assessment — 100 Base Marks + 10 Bonus Marks</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Five required improvements — 8 marks each for correct triggering, reliable repeated behavior, and the stated result</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Coherent timing, intensity, readability, and intended feel</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Working Before/After scenes with unchanged core gameplay</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Playtest evidence and justified revision</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Complete project, README, video, attribution, and AI-use statement</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Base total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Top-three game-feel bonus</h3>
+<p><strong>The top three submissions each receive 10 additional marks—an extra 10% of the assignment's 100-mark base.</strong> For example, 85/100 becomes 95/100; 100/100 can become 110/100. This is a bonus, not a portion withheld from everyone else's base grade. It applies to this assignment, not to the overall course grade.</p>
+<p>The instructor will rank eligible submissions by the <strong>65 marks for feedback implementation and tuning</strong> in the rubric above, not by the player's in-game score. Ties are resolved first by the tuning/readability score, then by reliability during repeated play, then by how clearly the Before/After comparison demonstrates improvement. A remaining tie will be resolved through a short live demonstration using the same criteria.</p>
+<p>To be eligible, submit all required work and keep the original gameplay rules intact. AI-assisted and non-AI-assisted games are judged by the same criteria; using AI neither earns nor loses marks by itself.</p></main></html>
