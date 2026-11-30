@@ -152,5 +152,14 @@ export const sheets = [
     "url": "/learning_material/unity-multiplayer-creation/index.html",
     "icon": "/powerups/control-pad.svg",
     "powerup": "Network control"
+  },
+  {
+    "id": "unity-performance-optimization",
+    "title": "Performance optimization",
+    "category": "Advanced Topics",
+    "description": "Profile a heavy drone arena, reduce CPU and memory costs, and verify the result in a desktop build.",
+    "url": "/learning_material/unity-performance-optimization/index.html",
+    "icon": "/powerups/code-chip.svg",
+    "powerup": "Code chip"
   }
 ];
