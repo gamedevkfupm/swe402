@@ -143,5 +143,14 @@ export const sheets = [
   "url": "/learning_material/unity-cameras/index.html",
   "icon": "/powerups/cameras.svg",
   "powerup": "Camera framing"
-}
+},
+  {
+    "id": "unity-multiplayer-creation",
+    "title": "Unity 6: Multiplayer Creation",
+    "category": "Advanced Topics",
+    "description": "Connect a host and client, synchronize player movement, and compare Owner and Server authority.",
+    "url": "/learning_material/unity-multiplayer-creation/index.html",
+    "icon": "/powerups/control-pad.svg",
+    "powerup": "Network control"
+  }
 ];

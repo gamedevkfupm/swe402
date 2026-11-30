@@ -18,6 +18,7 @@
     ['unity-animation', 'Creative Core: Animation'],
     ['unity-vfx', 'Creative Core: VFX'],
     ['unity-cameras', 'Creative Core: Cameras'],
+    ['unity-multiplayer-creation', 'Unity 6: Multiplayer Creation'],
   ];
   const header = document.querySelector('.site-header');
   const mark = header?.querySelector('.site-mark');
